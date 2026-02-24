@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home - Calculator App{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Welcome to Calculator App</h1>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Arithmetic Calculator</h5>
+                <p class="card-text">Perform basic arithmetic: addition, subtraction, multiplication, and division.</p>
+                <a href="/calculator" class="btn btn-primary">Open Calculator</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Discount & Tax Calculator</h5>
+                <p class="card-text">Calculate discounts and taxes to find the final price of an item.</p>
+                <a href="/discount-tax" class="btn btn-primary">Open Calculator</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

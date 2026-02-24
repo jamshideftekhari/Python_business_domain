@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Discount & Tax Calculator{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Discount & Tax Calculator</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="price" class="form-label">Original Price ($)</label>
+                <input type="text" class="form-control" id="price" name="price" value="{{ price }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="discount_percent" class="form-label">Discount (%)</label>
+                <input type="text" class="form-control" id="discount_percent" name="discount_percent" value="{{ discount_percent }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="tax_rate" class="form-label">Tax Rate (%)</label>
+                <input type="text" class="form-control" id="tax_rate" name="tax_rate" value="{{ tax_rate }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Calculate</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        {% if result %}
+        <div class="card mt-3 mt-md-0">
+            <div class="card-body">
+                <h5 class="card-title">Breakdown</h5>
+                <table class="table">
+                    <tr>
+                        <td>Original Price</td>
+                        <td class="text-end">${{ "%.2f"|format(result.original_price) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Discount</td>
+                        <td class="text-end text-success">-${{ "%.2f"|format(result.discount_amount) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Tax</td>
+                        <td class="text-end text-danger">+${{ "%.2f"|format(result.tax_amount) }}</td>
+                    </tr>
+                    <tr class="fw-bold">
+                        <td>Final Price</td>
+                        <td class="text-end">${{ "%.2f"|format(result.final_price) }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

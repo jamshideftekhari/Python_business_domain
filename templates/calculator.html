@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Arithmetic Calculator{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Arithmetic Calculator</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="num1" class="form-label">Number 1</label>
+                <input type="text" class="form-control" id="num1" name="num1" value="{{ num1 }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="operation" class="form-label">Operation</label>
+                <select class="form-select" id="operation" name="operation">
+                    <option value="+" {{ 'selected' if operation == '+' }}>+ (Add)</option>
+                    <option value="-" {{ 'selected' if operation == '-' }}>- (Subtract)</option>
+                    <option value="*" {{ 'selected' if operation == '*' }}>* (Multiply)</option>
+                    <option value="/" {{ 'selected' if operation == '/' }}>/ (Divide)</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="num2" class="form-label">Number 2</label>
+                <input type="text" class="form-control" id="num2" name="num2" value="{{ num2 }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Calculate</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        {% if result is not none %}
+        <div class="card mt-3 mt-md-0">
+            <div class="card-body">
+                <h5 class="card-title">Result</h5>
+                <p class="card-text display-6">{{ num1 }} {{ operation }} {{ num2 }} = {{ result }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
